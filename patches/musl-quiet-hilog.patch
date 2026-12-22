@@ -1,0 +1,24 @@
+diff --git a/porting/linux/user/src/hilog/hilog_adapter.c b/porting/linux/user/src/hilog/hilog_adapter.c
+index bfe1a34..f11f562 100644
+--- a/porting/linux/user/src/hilog/hilog_adapter.c
++++ b/porting/linux/user/src/hilog/hilog_adapter.c
+@@ -82,7 +82,6 @@ static int GetSocketFdInstance()
+             long int result =
+                 TEMP_FAILURE_RETRY(connect(tempSocketFd, (const struct sockaddr *)(&SOCKET_ADDR), sizeof(SOCKET_ADDR)));
+             if (result < 0) {
+-                dprintf(ERROR_FD, "HiLogAdapter: Can't connect to server. Errno: %d\n", errno);
+                 if (tempSocketFd >= 0) {
+                     __close(tempSocketFd);
+                 }
+diff --git a/src/hilog/linux/hilog_adapter.c b/src/hilog/linux/hilog_adapter.c
+index 5a48867..3dff2ff 100644
+--- a/src/hilog/linux/hilog_adapter.c
++++ b/src/hilog/linux/hilog_adapter.c
+@@ -73,7 +73,6 @@ static int GenerateHilogSocketFd()
+     long int result =
+         TEMP_FAILURE_RETRY(connect(socketFd, (const struct sockaddr *)(&SOCKET_ADDR), sizeof(SOCKET_ADDR)));
+     if (result == INVALID_RESULT) {
+-        dprintf(ERROR_FD, "HiLogAdapter_init: Can't connect to server. Errno: %d\n", errno);
+         __close(socketFd);
+         return INVALID_SOCKET;
+     }
